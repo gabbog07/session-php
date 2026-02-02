@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Servizio Web (Il tuo sito PHP)
+  web:
+    build: .
+    ports:
+      - "8080:80"  # Apriremo il sito su localhost:8080
+    volumes:
+      - .:/var/www/html # Collega la tua cartella al server
+    depends_on:
+      - db
+
+  # Servizio Database (MySQL)
+  db:
+    image: mysql:5.7 # Usiamo la 5.7 per massima compatibilità
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: GestioneUtenti # Crea il DB in automatico se non c'è
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
